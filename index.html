@@ -1,0 +1,39 @@
+ <!DOCTYPE html>
+ <html lang="ja">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>TLE Epoch Viewer</title>
+ <style>
+ body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#111;color:#eee;text-align:center;padding:24px;}
+ .box{background:#222;border-radius:16px;padding:18px;margin:14px 0;}
+ .label{color:#aaa;font-size:14px;}
+ .value{font-size:28px;font-weight:bold;margin-top:8px;word-break:break-all;}
+ </style>
+ </head>
+ <body>
+ <h1>TLE Epoch Viewer</h1>
+ <div class="box"><div class="label">UTC</div><div class="value" id="utc"></div></div>
+ <div class="box"><div class="label">JST</div><div class="value" id="jst"></div></div>
+ <div class="box"><div class="label">Epoch Day</div><div class="value" id="doy"></div></div>
+ <div class="box"><div class="label">TLE Epoch</div><div class="value" id="tle"></div></div>
+ <script>
+ function update(){
+ const now=new Date();
+ const y=now.getUTCFullYear();
+ const start=Date.UTC(y,0,1,0,0,0,0);
+ const cur=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds(),now.getUTCMilliseconds());
+ const diff=cur-start;
+ const doy=Math.floor(diff/86400000)+1;
+ const frac=(diff%86400000)/86400000;
+ const yy=String(y).slice(-2);
+ const epoch=(doy+frac).toFixed(8).padStart(12,"0");
+ document.getElementById("utc").textContent=now.toISOString().replace("T"," ").replace("Z"," UTC");
+ document.getElementById("jst").textContent=now.toLocaleString("ja-JP",{timeZone:"Asia/Tokyo"});
+ document.getElementById("doy").textContent=String(doy).padStart(3,"0");
+ document.getElementById("tle").textContent=yy+epoch;
+ }
+ update();setInterval(update,1000);
+ </script>
+ </body>
+ </html>
